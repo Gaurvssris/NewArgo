@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>December 2026 Calendar</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e46, #4b287e, #087e8b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: white;
+}
+
+.calendar {
+    width: 100%;
+    max-width: 950px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.35);
+}
+
+h1 {
+    text-align: center;
+    font-size: 38px;
+    margin: 5px;
+    background: linear-gradient(90deg,#ffcf56,#ff79b0,#69e6ff);
+    color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    text-align: center;
+    color: #e2e8ff;
+    margin-bottom: 28px;
+}
+
+.month-grid {
+    display: grid;
+    grid-template-columns: repeat(7,1fr);
+    gap: 10px;
+}
+
+.day-name {
+    text-align: center;
+    padding: 12px 2px;
+    font-weight: bold;
+    color: #ffe08a;
+}
+
+.date {
+    min-height: 85px;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.17);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.date:hover {
+    transform: translateY(-5px);
+    background: #ffcf56;
+    color: #222;
+}
+
+.empty {
+    background: transparent;
+}
+
+.sunday {
+    color: #ff8aab;
+}
+
+.friday {
+    background: rgba(255, 193, 7, 0.22);
+}
+
+.today {
+    border: 2px solid #65f7cf;
+    box-shadow: 0 0 15px #65f7cf;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #d8e8ff;
+}
+
+@media(max-width:600px) {
+    .calendar { padding: 15px; }
+    h1 { font-size: 27px; }
+    .month-grid { gap: 5px; }
+    .date { min-height: 52px; font-size: 16px; }
+    .day-name { font-size: 12px; }
+}
+</style>
+</head>
+
+<body>
+<div class="calendar">
+    <h1>🎄 DECEMBER 2026 🎄</h1>
+    <div class="subtitle">✨ Welcome to a Beautiful New Month ✨</div>
+
+    <div class="month-grid" id="calendar">
+    </div>
+
+    <div class="footer">
+        🌟 Happy December 2026 | Powered by AKS + Argo CD 🌟
+    </div>
+</div>
+
+<script>
+const calendar = document.getElementById("calendar");
+
+const days = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+
+days.forEach(day => {
+    const element = document.createElement("div");
+    element.className = "day-name";
+    element.textContent = day;
+    calendar.appendChild(element);
+});
+
+const year = 2026;
+const month = 11;
+
+const firstDay = new Date(year, month, 1).getDay();
+const totalDays = new Date(year, month + 1, 0).getDate();
+
+for(let i = 0; i < firstDay; i++) {
+    const empty = document.createElement("div");
+    empty.className = "date empty";
+    calendar.appendChild(empty);
+}
+
+for(let date = 1; date <= totalDays; date++) {
+    const element = document.createElement("div");
+    const weekday = new Date(year, month, date).getDay();
+
+    element.className = "date";
+
+    if(weekday === 0) element.classList.add("sunday");
+    if(weekday === 5) element.classList.add("friday");
+
+    if(date === 25) {
+        element.title = "Christmas Day";
+    }
+
+    element.textContent = date;
+    calendar.appendChild(element);
+}
+</script>
+</body>
+</html>
