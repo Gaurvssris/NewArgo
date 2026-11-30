@@ -1,4 +1,3 @@
-
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -8,7 +7,7 @@ spec:
   project: default
 
   source:
-    repoURL: https://github.com/Gaurvssris/ArgoCd.git
+    repoURL: https://github.com/Gaurvssris/NewArgo.git
     targetRevision: HEAD
     path: AKS-ArgoCD-Calendar/dec-2026-calendar/kubernetes
 
