@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: https://github.com/Gaurvssris/ArgoCd.git
     targetRevision: HEAD
-    path: dec-2026-calendar/kubernetes
+    path: AKS-ArgoCD-Calendar/dec-2026-calendar/kubernetes
 
   destination:
     server: https://kubernetes.default.svc
